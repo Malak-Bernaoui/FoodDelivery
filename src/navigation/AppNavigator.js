@@ -1,6 +1,7 @@
 import { View, ActivityIndicator } from 'react-native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import TabNavigator from './TabNavigator';
+import AdminTabNavigator from './AdminTabNavigator';
 import ConnexionScreen from '../screens/auth/ConnexionScreen';
 import InscriptionScreen from '../screens/auth/InscriptionScreen';
 import DetailsScreen from '../screens/DetailsScreen';
@@ -29,7 +30,10 @@ export default function AppNavigator() {
     >
       {utilisateur ? (
         <>
-          <Stack.Screen name="Tabs" component={TabNavigator} />
+          <Stack.Screen
+           name="Tabs" 
+           component={utilisateur.role === 'admin' ? AdminTabNavigator : TabNavigator}
+         />
           <Stack.Screen name="Details" component={DetailsScreen} />
           <Stack.Screen name="Cart" component={CartScreen} />
           <Stack.Screen name="Profile" component={ProfileScreen} />
