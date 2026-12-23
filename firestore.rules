@@ -1,0 +1,45 @@
+rules_version = '2';
+
+// Règles de sécurité Firestore pour l'application Food
+// À copier dans : Console Firebase → Firestore Database → Règles → Publier
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function connecte() {
+      return request.auth != null;
+    }
+
+    function estAdmin() {
+      return connecte()
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // Comptes : chacun lit son profil ; seul l'admin gère les comptes (jamais le sien)
+    match /users/{userId} {
+      allow read: if connecte() && (request.auth.uid == userId || estAdmin());
+      // Inscription : on ne peut créer que son propre profil, avec le rôle client
+      allow create: if connecte()
+        && request.auth.uid == userId
+        && request.resource.data.role == 'client'
+        && request.resource.data.actif == true;
+      allow update, delete: if estAdmin() && request.auth.uid != userId;
+    }
+
+    // Menu : lu par tous les connectés, écrit seulement par l'admin
+    match /plats/{platId} {
+      allow read: if connecte();
+      allow create, update, delete: if estAdmin();
+    }
+
+    // Commandes : un client crée et lit les siennes ; l'admin lit tout et change le statut
+    match /commandes/{commandeId} {
+      allow read: if connecte()
+        && (resource.data.utilisateurId == request.auth.uid || estAdmin());
+      allow create: if connecte()
+        && request.resource.data.utilisateurId == request.auth.uid
+        && request.resource.data.statut == 'EN_ATTENTE';
+      allow update: if estAdmin();
+      allow delete: if false;
+    }
+  }
+}

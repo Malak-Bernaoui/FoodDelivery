@@ -1,20 +1,21 @@
 import { View, ActivityIndicator } from 'react-native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import TabNavigator from './TabNavigator';
-import LoginScreen from '../screens/LoginScreen';
-import RegisterScreen from '../screens/RegisterScreen';
+import ConnexionScreen from '../screens/auth/ConnexionScreen';
+import InscriptionScreen from '../screens/auth/InscriptionScreen';
 import DetailsScreen from '../screens/DetailsScreen';
 import CartScreen from '../screens/CartScreen';
 import ProfileScreen from '../screens/ProfileScreen';
 import { useAuth } from '../context/AuthContext';
 import { colors } from '../theme/theme';
+import { couleurs } from '../constants/couleurs';
 
 const Stack = createNativeStackNavigator();
 
 export default function AppNavigator() {
-  const { user, isLoading } = useAuth();
+  const { utilisateur, chargement } = useAuth();
 
-  if (isLoading) {
+  if (chargement) {
     return (
       <View style={{ flex: 1, backgroundColor: colors.background, justifyContent: 'center' }}>
         <ActivityIndicator size="large" color={colors.primary} />
@@ -26,7 +27,7 @@ export default function AppNavigator() {
     <Stack.Navigator
       screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }}
     >
-      {user ? (
+      {utilisateur ? (
         <>
           <Stack.Screen name="Tabs" component={TabNavigator} />
           <Stack.Screen name="Details" component={DetailsScreen} />
@@ -35,8 +36,18 @@ export default function AppNavigator() {
         </>
       ) : (
         <>
-          <Stack.Screen name="Login" component={LoginScreen} />
-          <Stack.Screen name="Register" component={RegisterScreen} />
+          <Stack.Screen name="Connexion" component={ConnexionScreen} />
+          <Stack.Screen
+            name="Inscription"
+            component={InscriptionScreen}
+            options={{
+              headerShown: true,
+              title: '',
+              headerStyle: { backgroundColor: couleurs.entete },
+              headerTintColor: couleurs.blanc,
+              headerShadowVisible: false,
+            }}
+          />
         </>
       )}
     </Stack.Navigator>

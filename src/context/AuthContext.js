@@ -1,63 +1,88 @@
-import { createContext, useContext, useEffect, useReducer } from 'react';
-import { signIn, signUp, restoreSession } from '../api/auth';
-import { KEYS, saveItem, getItem, removeItem } from '../storage/storage';
+// Utilisateur connecté, partagé dans toute l'application
+import { createContext, useContext, useEffect, useRef, useState } from 'react';
+import { onAuthStateChanged, signOut } from 'firebase/auth';
+import { auth } from '../services/firebase';
+import * as authService from '../services/authService';
 
 const AuthContext = createContext(null);
 
-const initialState = { user: null, token: null, isLoading: true };
-
-function authReducer(state, action) {
-  switch (action.type) {
-    case 'RESTORE':
-      return { user: action.user, token: action.token, isLoading: false };
-    case 'LOGIN':
-      return { ...state, user: action.user, token: action.token };
-    case 'LOGOUT':
-      return { ...state, user: null, token: null };
-    default:
-      return state;
-  }
-}
-
 export function AuthProvider({ children }) {
-  const [state, dispatch] = useReducer(authReducer, initialState);
+  const [utilisateur, setUtilisateur] = useState(null); // { id, nom, email, role, actif }
+  const [chargement, setChargement] = useState(true);
+  // Pendant une connexion ou une inscription, c'est la fonction elle-même qui met à jour l'état
+  const actionEnCours = useRef(false);
 
+  // F4 : au démarrage, Firebase retrouve la session enregistrée
   useEffect(() => {
-    (async () => {
-      const saved = await getItem(KEYS.AUTH);
-      if (!saved?.refreshToken) {
-        return dispatch({ type: 'RESTORE', user: null, token: null });
+    const unsubscribe = onAuthStateChanged(auth, async (user) => {
+      if (actionEnCours.current) return;
+      if (!user) {
+        setUtilisateur(null);
+        setChargement(false);
+        return;
       }
       try {
-        const session = await restoreSession(saved.refreshToken);
-        await saveItem(KEYS.AUTH, { refreshToken: session.refreshToken, user: session.user });
-        dispatch({ type: 'RESTORE', user: session.user, token: session.token });
-      } catch (e) {
-        if (e.message === 'Pas de connexion internet.') {
-          dispatch({ type: 'RESTORE', user: saved.user, token: null });
+        const profil = await authService.getProfil(user.uid);
+        if (!profil || !profil.actif) {
+          await signOut(auth); // F5 : compte désactivé depuis la dernière ouverture
+          setUtilisateur(null);
         } else {
-          await removeItem(KEYS.AUTH);
-          dispatch({ type: 'RESTORE', user: null, token: null });
+          setUtilisateur(profil);
         }
+      } catch (e) {
+        setUtilisateur(null);
+      } finally {
+        setChargement(false);
       }
-    })();
+    });
+    return unsubscribe;
   }, []);
 
-  const startSession = async (session) => {
-    await saveItem(KEYS.AUTH, { refreshToken: session.refreshToken, user: session.user });
-    dispatch({ type: 'LOGIN', user: session.user, token: session.token });
+  const connecter = async (email, motDePasse) => {
+    actionEnCours.current = true;
+    try {
+      const profil = await authService.connecter(email, motDePasse);
+      setUtilisateur(profil);
+    } finally {
+      actionEnCours.current = false;
+    }
   };
 
-  const login = async (email, password) => startSession(await signIn(email, password));
-  const register = async (name, email, password) => startSession(await signUp(name, email, password));
+  const inscrire = async (nom, email, motDePasse) => {
+    actionEnCours.current = true;
+    try {
+      const profil = await authService.inscrire(nom, email, motDePasse);
+      setUtilisateur(profil);
+    } finally {
+      actionEnCours.current = false;
+    }
+  };
 
-  const logout = async () => {
-    await removeItem(KEYS.AUTH);
-    dispatch({ type: 'LOGOUT' });
+  const deconnecter = async () => {
+    await authService.deconnecter();
+    setUtilisateur(null);
+  };
+
+  // Anciens noms, encore utilisés par HomeScreen et ProfileScreen
+  const user = utilisateur && {
+    ...utilisateur,
+    firstName: utilisateur.nom,
+    lastName: '',
+    image: `https://ui-avatars.com/api/?name=${encodeURIComponent(utilisateur.nom)}&background=FF8A00&color=fff&bold=true`,
   };
 
   return (
-    <AuthContext.Provider value={{ ...state, login, register, logout }}>
+    <AuthContext.Provider
+      value={{
+        utilisateur,
+        chargement,
+        connecter,
+        inscrire,
+        deconnecter,
+        user,
+        logout: deconnecter,
+      }}
+    >
       {children}
     </AuthContext.Provider>
   );

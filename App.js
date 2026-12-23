@@ -5,6 +5,8 @@ import AppNavigator from './src/navigation/AppNavigator';
 import { AuthProvider } from './src/context/AuthContext';
 import { colors } from './src/theme/theme';
 import { PanierProvider } from './src/context/PanierContext';
+import { FavorisProvider } from './src/context/FavorisContext';
+
 const theme = {
   ...DarkTheme,
   colors: { ...DarkTheme.colors, background: colors.background, primary: colors.primary },
@@ -14,12 +16,14 @@ export default function App() {
   return (
     <SafeAreaProvider>
       <AuthProvider>
-        <PanierProvider>
-          <NavigationContainer theme={theme}>
-            <StatusBar style="light" />
-            <AppNavigator />
-          </NavigationContainer>
-        </PanierProvider>
+        <FavorisProvider>
+          <PanierProvider>
+            <NavigationContainer theme={theme}>
+              <StatusBar style="light" />
+              <AppNavigator />
+            </NavigationContainer>
+          </PanierProvider>
+        </FavorisProvider>
       </AuthProvider>
     </SafeAreaProvider>
   );
