@@ -1,7 +1,8 @@
 // Utilisateur connecté, partagé dans toute l'application
 import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { onAuthStateChanged, signOut } from 'firebase/auth';
-import { auth } from '../services/firebase';
+import { doc, onSnapshot } from 'firebase/firestore';
+import { auth, db } from '../services/firebase';
 import * as authService from '../services/authService';
 
 const AuthContext = createContext(null);
@@ -37,6 +38,28 @@ export function AuthProvider({ children }) {
     });
     return unsubscribe;
   }, []);
+
+  // F5 en direct : si l'admin désactive ou supprime le compte pendant que
+  // l'utilisateur est connecté, il est déconnecté tout de suite.
+  // Un changement de rôle met aussi à jour les onglets affichés.
+  const idUtilisateur = utilisateur?.id;
+  useEffect(() => {
+    if (!idUtilisateur) return;
+    const unsubscribe = onSnapshot(
+      doc(db, 'users', idUtilisateur),
+      (snap) => {
+        const profil = snap.exists() ? { id: snap.id, ...snap.data() } : null;
+        if (!profil || !profil.actif) {
+          signOut(auth).catch(() => {});
+          setUtilisateur(null);
+        } else {
+          setUtilisateur(profil);
+        }
+      },
+      () => {} // erreur réseau ou règles : on garde la session actuelle
+    );
+    return unsubscribe;
+  }, [idUtilisateur]);
 
   const connecter = async (email, motDePasse) => {
     actionEnCours.current = true;
