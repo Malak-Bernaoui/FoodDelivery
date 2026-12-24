@@ -5,6 +5,8 @@ import OffersScreen from '../screens/OffersScreen';
 import OrdersScreen from '../screens/OrdersScreen';
 import FavoritesScreen from '../screens/FavoritesScreen';
 import { colors, radius } from '../theme/theme';
+import PanierScreen from '../screens/client/PanierScreen';
+import { couleurs } from '../constants/couleurs';
 
 const Tab = createBottomTabNavigator();
 
@@ -13,6 +15,7 @@ const icons = {
   Offers: 'pricetag',
   Orders: 'bag-handle',
   Favorites: 'heart',
+  Panier: 'cart',
 };
 
 export default function TabNavigator() {
@@ -47,6 +50,19 @@ export default function TabNavigator() {
       <Tab.Screen name="Offers" component={OffersScreen} />
       <Tab.Screen name="Orders" component={OrdersScreen} />
       <Tab.Screen name="Favorites" component={FavoritesScreen} />
+      <Tab.Screen
+  name="Panier"
+  component={PanierScreen}
+  options={{
+    headerShown: true,
+    title: 'Mon panier',
+    tabBarLabel: 'Panier',
+    headerStyle: { backgroundColor: couleurs.entete },
+    headerTintColor: couleurs.blanc,
+    headerShadowVisible: false,
+    tabBarStyle: { backgroundColor: couleurs.barre, borderTopWidth: 0 },
+  }}
+/>
     </Tab.Navigator>
   );
 }
