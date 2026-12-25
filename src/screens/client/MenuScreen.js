@@ -10,7 +10,7 @@ import { messageErreur } from '../../services/authService';
 import { Chargement, Erreur, Vide } from '../../components/Etat';
 import Bouton from '../../components/Bouton';
 import BoutonIcone from '../../components/BoutonIcone';
-import CartePlat from '../../components/CartePlat';
+import CartePlat from '../../components/CartPlat';
 import Champ from '../../components/Champ';
 import Fond from '../../components/Fond';
 import { Text } from '../../components/Texte';
@@ -90,7 +90,7 @@ export default function MenuScreen({ navigation }) {
         <BoutonIcone
           icone="person-outline"
           label="Mon compte et mes commandes"
-          onPress={() => navigation.navigate('MesCommandes')}
+          onPress={() => navigation.navigate('Profile')}
         />
       </View>
       <Text style={styles.titre}>

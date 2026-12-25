@@ -1,6 +1,6 @@
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
-import HomeScreen from '../screens/HomeScreen';
+import MenuScreen from '../screens/client/MenuScreen';
 import OffersScreen from '../screens/OffersScreen';
 import OrdersScreen from '../screens/OrdersScreen';
 import FavorisScreen from '../screens/client/FavorisScreen';
@@ -46,7 +46,11 @@ export default function TabNavigator() {
         ),
       })}
     >
-      <Tab.Screen name="Home" component={HomeScreen} />
+      <Tab.Screen
+  name="Home"
+  component={MenuScreen}
+  options={{ tabBarStyle: { backgroundColor: couleurs.barre, borderTopWidth: 0 } }}
+/>
       <Tab.Screen name="Offers" component={OffersScreen} />
       <Tab.Screen name="Orders" component={OrdersScreen} />
       <Tab.Screen

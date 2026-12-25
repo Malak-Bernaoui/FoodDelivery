@@ -8,6 +8,7 @@ import DetailsScreen from '../screens/DetailsScreen';
 import CartScreen from '../screens/CartScreen';
 import ProfileScreen from '../screens/ProfileScreen';
 import { useAuth } from '../context/AuthContext';
+import DetailPlatScreen from '../screens/client/DetailPlatScreen';
 import { colors } from '../theme/theme';
 import { couleurs } from '../constants/couleurs';
 
@@ -35,6 +36,7 @@ export default function AppNavigator() {
            component={utilisateur.role === 'admin' ? AdminTabNavigator : TabNavigator}
          />
           <Stack.Screen name="Details" component={DetailsScreen} />
+          <Stack.Screen name="DetailPlat" component={DetailPlatScreen} />
           <Stack.Screen name="Cart" component={CartScreen} />
           <Stack.Screen name="Profile" component={ProfileScreen} />
         </>
