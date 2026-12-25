@@ -11,7 +11,7 @@ import { useAuth } from '../context/AuthContext';
 import DetailPlatScreen from '../screens/client/DetailPlatScreen';
 import { colors } from '../theme/theme';
 import { couleurs } from '../constants/couleurs';
-
+import ConfirmationScreen from '../screens/client/ConfirmationScreen';
 const Stack = createNativeStackNavigator();
 
 export default function AppNavigator() {
@@ -37,9 +37,12 @@ export default function AppNavigator() {
          />
           <Stack.Screen name="Details" component={DetailsScreen} />
           <Stack.Screen name="DetailPlat" component={DetailPlatScreen} />
+          
           <Stack.Screen name="Cart" component={CartScreen} />
           <Stack.Screen name="Profile" component={ProfileScreen} />
+          <Stack.Screen name="Confirmation" component={ConfirmationScreen} />
         </>
+        
       ) : (
         <>
           <Stack.Screen name="Connexion" component={ConnexionScreen} />
