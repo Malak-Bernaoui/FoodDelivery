@@ -2,12 +2,14 @@
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
 import ComptesScreen from '../screens/admin/ComptesScreen';
+import CommandesAdminScreen from '../screens/admin/CommandesAdminScreen';
 import { couleurs } from '../constants/couleurs';
 
 const Tab = createBottomTabNavigator();
 
 const icones = {
   Comptes: 'people',
+  Commandes: 'receipt',
 };
 
 export default function AdminTabNavigator() {
@@ -30,6 +32,7 @@ export default function AdminTabNavigator() {
       })}
     >
       <Tab.Screen name="Comptes" component={ComptesScreen} />
+      <Tab.Screen name="Commandes" component={CommandesAdminScreen} />
     </Tab.Navigator>
   );
 }
