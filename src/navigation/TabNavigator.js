@@ -3,7 +3,7 @@ import { Ionicons } from '@expo/vector-icons';
 import HomeScreen from '../screens/HomeScreen';
 import OffersScreen from '../screens/OffersScreen';
 import OrdersScreen from '../screens/OrdersScreen';
-import FavoritesScreen from '../screens/FavoritesScreen';
+import FavorisScreen from '../screens/client/FavorisScreen';
 import { colors, radius } from '../theme/theme';
 import PanierScreen from '../screens/client/PanierScreen';
 import { couleurs } from '../constants/couleurs';
@@ -49,7 +49,19 @@ export default function TabNavigator() {
       <Tab.Screen name="Home" component={HomeScreen} />
       <Tab.Screen name="Offers" component={OffersScreen} />
       <Tab.Screen name="Orders" component={OrdersScreen} />
-      <Tab.Screen name="Favorites" component={FavoritesScreen} />
+      <Tab.Screen
+        name="Favorites"
+        component={FavorisScreen}
+        options={{
+          headerShown: true,
+          title: 'Mes favoris',
+          tabBarLabel: 'Favoris',
+          headerStyle: { backgroundColor: couleurs.entete },
+          headerTintColor: couleurs.blanc,
+          headerShadowVisible: false,
+          tabBarStyle: { backgroundColor: couleurs.barre, borderTopWidth: 0 },
+        }}
+      />
       <Tab.Screen
   name="Panier"
   component={PanierScreen}
