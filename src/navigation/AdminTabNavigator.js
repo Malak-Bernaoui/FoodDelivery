@@ -4,12 +4,14 @@ import { Ionicons } from '@expo/vector-icons';
 import ComptesScreen from '../screens/admin/ComptesScreen';
 import CommandesAdminScreen from '../screens/admin/CommandesAdminScreen';
 import { couleurs } from '../constants/couleurs';
-
+import MenuAdminScreen from '../screens/admin/MenuAdminScreen';
 const Tab = createBottomTabNavigator();
 
 const icones = {
   Comptes: 'people',
   Commandes: 'receipt',
+  Menu: 'restaurant',
+
 };
 
 export default function AdminTabNavigator() {
@@ -33,6 +35,7 @@ export default function AdminTabNavigator() {
     >
       <Tab.Screen name="Comptes" component={ComptesScreen} />
       <Tab.Screen name="Commandes" component={CommandesAdminScreen} />
+      <Tab.Screen name="Menu" component={MenuAdminScreen} />
     </Tab.Navigator>
   );
 }
