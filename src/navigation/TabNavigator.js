@@ -2,7 +2,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
 import MenuScreen from '../screens/client/MenuScreen';
 import OffersScreen from '../screens/OffersScreen';
-import OrdersScreen from '../screens/OrdersScreen';
+import MesCommandesScreen from '../screens/client/MesCommandesScreen';
 import FavorisScreen from '../screens/client/FavorisScreen';
 import { colors, radius } from '../theme/theme';
 import PanierScreen from '../screens/client/PanierScreen';
@@ -52,7 +52,19 @@ export default function TabNavigator() {
   options={{ tabBarStyle: { backgroundColor: couleurs.barre, borderTopWidth: 0 } }}
 />
       <Tab.Screen name="Offers" component={OffersScreen} />
-      <Tab.Screen name="Orders" component={OrdersScreen} />
+      <Tab.Screen
+        name="Orders"
+        component={MesCommandesScreen}
+        options={{
+          headerShown: true,
+          title: 'Mes commandes',
+          tabBarLabel: 'Commandes',
+          headerStyle: { backgroundColor: couleurs.entete },
+          headerTintColor: couleurs.blanc,
+          headerShadowVisible: false,
+          tabBarStyle: { backgroundColor: couleurs.barre, borderTopWidth: 0 },
+        }}
+      />
       <Tab.Screen
         name="Favorites"
         component={FavorisScreen}

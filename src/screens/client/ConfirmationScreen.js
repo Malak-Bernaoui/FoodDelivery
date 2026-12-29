@@ -41,6 +41,7 @@ export default function ConfirmationScreen({ navigation }) {
       vider();
       setCommandeId(id);
     } catch (e) {
+      console.log('ERREUR COMMANDE :', e);
       setErreur('La commande n’a pas pu être enregistrée. Réessayez.');
     } finally {
       setLoading(false);
@@ -63,7 +64,7 @@ export default function ConfirmationScreen({ navigation }) {
         </Text>
         <Bouton
           titre="Voir mes commandes"
-          onPress={() => navigation.navigate('ClientTabs', { screen: 'MesCommandes' })}
+          onPress={() => navigation.navigate('Tabs', { screen: 'Orders' })}
         />
       </Fond>
     );
