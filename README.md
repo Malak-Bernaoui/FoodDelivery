@@ -23,14 +23,12 @@ Réalisé par : Yasmine Boujnah, Malak Bernaoui, Kawtar Brija, Iyad Fadri.
 App.js                              Providers (Auth, Favoris, Panier) + NavigationContainer
 firestore.rules                     Règles de sécurité à publier dans Firestore
 src/
-  navigation/AppNavigator.js        Pile Auth, ou onglets Client / Admin selon le rôle
-  navigation/TabNavigator.js        Onglets du client
-  navigation/AdminTabNavigator.js   Onglets de l'admin
+  navigation/AppNavigator.js        Pile Auth, onglets Client, onglets Admin selon le rôle
   context/                          AuthContext (utilisateur connecté), PanierContext, FavorisContext
   services/                         Tout l'accès à Firebase (firebase, auth, plats, commandes, users)
   screens/auth/                     Connexion, Inscription
-  screens/client/                   Menu, Détail du plat, Panier, Confirmation, Favoris
-  screens/admin/                    Comptes, Commandes
+  screens/client/                   Menu, Détail du plat, Panier, Confirmation, Mes commandes, Favoris
+  screens/admin/                    Commandes, Menu (liste + formulaire plat), Comptes
   components/                       Boutons, carte de plat, quantité, champs, états chargement / erreur / vide
   constants/                        Couleurs du thème, options des plats, plats d’exemple
 ```

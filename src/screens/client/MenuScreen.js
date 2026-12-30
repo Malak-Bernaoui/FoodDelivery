@@ -90,7 +90,7 @@ export default function MenuScreen({ navigation }) {
         <BoutonIcone
           icone="person-outline"
           label="Mon compte et mes commandes"
-          onPress={() => navigation.navigate('Profile')}
+          onPress={() => navigation.navigate('MesCommandes')}
         />
       </View>
       <Text style={styles.titre}>

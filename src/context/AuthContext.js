@@ -86,26 +86,8 @@ export function AuthProvider({ children }) {
     setUtilisateur(null);
   };
 
-  // Anciens noms, encore utilisés par HomeScreen et ProfileScreen
-  const user = utilisateur && {
-    ...utilisateur,
-    firstName: utilisateur.nom,
-    lastName: '',
-    image: `https://ui-avatars.com/api/?name=${encodeURIComponent(utilisateur.nom)}&background=FF8A00&color=fff&bold=true`,
-  };
-
   return (
-    <AuthContext.Provider
-      value={{
-        utilisateur,
-        chargement,
-        connecter,
-        inscrire,
-        deconnecter,
-        user,
-        logout: deconnecter,
-      }}
-    >
+    <AuthContext.Provider value={{ utilisateur, chargement, connecter, inscrire, deconnecter }}>
       {children}
     </AuthContext.Provider>
   );

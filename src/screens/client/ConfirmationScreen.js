@@ -64,7 +64,7 @@ export default function ConfirmationScreen({ navigation }) {
         </Text>
         <Bouton
           titre="Voir mes commandes"
-          onPress={() => navigation.navigate('Tabs', { screen: 'Orders' })}
+          onPress={() => navigation.navigate('Client', { screen: 'MesCommandes' })}
         />
       </Fond>
     );

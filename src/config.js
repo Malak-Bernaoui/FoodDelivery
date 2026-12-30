@@ -1,1 +1,0 @@
-export const FIREBASE_API_KEY = "AIzaSyCjxu7klyiIUBbN62SbZSiJ-Ql3r4ohIiI";
